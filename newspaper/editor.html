@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The story, interests and working philosophy behind The Kinjal Times.">
+    <title>The Editor | The Kinjal Times</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div class="paper">
+    <div class="edition-bar">
+        <span>INDEPENDENT · EST. 2026</span>
+        <span class="edition-center">THE CREATIVE EDITION</span>
+        <span>THE KINJAL TIMES</span>
+    </div>
+    <header class="masthead">
+        <div class="masthead-side">
+            <span class="small-label">A PERSONAL CHRONICLE</span>
+            <span class="masthead-note">Ideas, experiments<br>and everything in between.</span>
+        </div>
+        <div class="masthead-title">
+            <p class="masthead-overline">THE DAILY RECORD OF A CREATIVE MIND</p>
+            <h1>The Kinjal Times</h1>
+            <p class="masthead-subtitle">A JOURNEY THROUGH CODE, CURIOSITY &amp; CREATION</p>
+        </div>
+        <div class="masthead-side masthead-side-right">
+            <span class="small-label">THE EDITOR'S DESK</span>
+            <span class="masthead-note">Written with curiosity.<br>Published with intention.</span>
+        </div>
+    </header>
+    <nav class="newspaper-nav" aria-label="Main navigation">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html#front-page">Front Page</a>
+            <a href="editor.html">The Editor</a>
+            <a href="notebook.html">The Notebook</a>
+            <a href="projects.html">The Project Desk</a>
+            <a href="dispatches.html">Latest Dispatches</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <span class="nav-edition">SPECIAL EDITION</span>
+    </nav>
+    <main class="page-content">
+
+        <header class="page-heading">
+            <span class="page-eyebrow">01 · The person behind the pages</span>
+            <h2>The Editor's Story</h2>
+            <p>A little about the person collecting the ideas, asking the questions and learning by making.</p>
+        </header>
+        <p class="page-lead">I'm Kinjal — a student, aspiring developer and enthusiastic explorer of the digital world. I enjoy learning by building, experimenting and turning little ideas into real projects.</p>
+        <section class="editorial-grid">
+            <article class="editorial-block">
+                <span class="page-eyebrow">A curious beginning</span>
+                <h3>Learning by making.</h3>
+                <p>For me, technology is an invitation to explore. A new concept often becomes more interesting when I can test it, take it apart, and build something of my own with it.</p>
+            </article>
+            <article class="editorial-block">
+                <span class="page-eyebrow">At the desk</span>
+                <h3>Ideas are better in motion.</h3>
+                <p>This space brings together the things I'm learning, the projects I'm developing and the questions that lead me towards something new.</p>
+            </article>
+        </section>
+        <aside class="page-note">
+            <p>“Stay curious. Keep making. Let the work tell the story.”</p>
+            <span>A NOTE FROM THE EDITOR</span>
+        </aside>
+        <section class="editorial-grid">
+            <article class="editorial-block">
+                <h3>What interests me</h3>
+                <p>Web development, programming, thoughtful digital experiences and the process of turning an idea into something useful.</p>
+            </article>
+            <article class="editorial-block">
+                <h3>How I like to learn</h3>
+                <p>By experimenting, making mistakes, revisiting the details and gradually understanding how each part fits together.</p>
+            </article>
+        </section>
+        <a class="page-backlink" href="index.html#front-page">← Return to the front page</a>
+
+    </main>
+    <footer class="newspaper-footer">
+        <div class="footer-top">
+            <div>
+                <span class="small-label">THE KINJAL TIMES</span>
+                <h2>Notes from<br><em>the editor's desk.</em></h2>
+            </div>
+            <a href="contact.html" class="contact-link">WRITE TO ME ↗</a>
+        </div>
+        <div class="footer-bottom">
+            <span>THE KINJAL TIMES</span>
+            <span>INDEPENDENTLY CREATED · EST. 2026</span>
+            <span>© <span id="year"></span> ALL RIGHTS RESERVED</span>
+        </div>
+    </footer>
+</div>
+<script>
+    const dateNode = document.querySelector(".edition-bar span:last-child");
+    if (dateNode) dateNode.textContent = new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"long", year:"numeric"}).toUpperCase();
+    const yearNode = document.getElementById("year");
+    if (yearNode) yearNode.textContent = new Date().getFullYear();
+    const toggle = document.getElementById("menu-toggle");
+    const links = document.getElementById("nav-links");
+    if (toggle && links) {
+        toggle.addEventListener("click", () => {
+            const opened = links.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", String(opened));
+        });
+        links.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+            links.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+        }));
+    }
+</script>
+</body>
+</html>
