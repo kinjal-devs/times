@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Selected projects and experiments from Kinjal's learning journey.">
+    <title>The Project Desk | The Kinjal Times</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div class="paper">
+    <div class="edition-bar">
+        <span>INDEPENDENT · EST. 2026</span>
+        <span class="edition-center">THE CREATIVE EDITION</span>
+        <span>THE KINJAL TIMES</span>
+    </div>
+    <header class="masthead">
+        <div class="masthead-side">
+            <span class="small-label">A PERSONAL CHRONICLE</span>
+            <span class="masthead-note">Ideas, experiments<br>and everything in between.</span>
+        </div>
+        <div class="masthead-title">
+            <p class="masthead-overline">THE DAILY RECORD OF A CREATIVE MIND</p>
+            <h1>The Kinjal Times</h1>
+            <p class="masthead-subtitle">A JOURNEY THROUGH CODE, CURIOSITY &amp; CREATION</p>
+        </div>
+        <div class="masthead-side masthead-side-right">
+            <span class="small-label">THE EDITOR'S DESK</span>
+            <span class="masthead-note">Written with curiosity.<br>Published with intention.</span>
+        </div>
+    </header>
+    <nav class="newspaper-nav" aria-label="Main navigation">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html#front-page">Front Page</a>
+            <a href="editor.html">The Editor</a>
+            <a href="notebook.html">The Notebook</a>
+            <a href="projects.html">The Project Desk</a>
+            <a href="dispatches.html">Latest Dispatches</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <span class="nav-edition">SPECIAL EDITION</span>
+    </nav>
+    <main class="page-content">
+
+        <header class="page-heading">
+            <span class="page-eyebrow">03 · Selected works & experiments</span>
+            <h2>The Project Desk</h2>
+            <p>Ideas taken from the notebook and brought to life.</p>
+        </header>
+        <p class="page-lead">Every project begins with a question or a problem worth exploring. This desk brings together experiments, applications and creative work developed along the way.</p>
+        <article class="project-record">
+            <div class="project-record-number">01</div>
+            <div><span class="page-eyebrow">Learning technology</span><h3>CodeVision</h3><p>An educational coding environment focused on making program execution easier to understand through visual explanations and animation.</p><span class="record-status">In development</span></div>
+        </article>
+        <article class="project-record">
+            <div class="project-record-number">02</div>
+            <div><span class="page-eyebrow">College life</span><h3>Daylia</h3><p>A college-focused planner concept designed to bring academic tasks, routines and everyday organisation into one considered space.</p><span class="record-status">In development</span></div>
+        </article>
+        <article class="project-record">
+            <div class="project-record-number">03</div>
+            <div><span class="page-eyebrow">Creative practice</span><h3>30 Days of Projects</h3><p>A practice challenge built around making something regularly, exploring different ideas and learning through consistent hands-on work.</p><span class="record-status">Project collection</span></div>
+        </article>
+        <aside class="page-note"><p>Made with curiosity. Built through practice.</p><span>THE PROJECT DESK</span></aside>
+        <a class="page-backlink" href="index.html#front-page">← Return to the front page</a>
+
+    </main>
+    <footer class="newspaper-footer">
+        <div class="footer-top">
+            <div>
+                <span class="small-label">THE KINJAL TIMES</span>
+                <h2>Notes from<br><em>the editor's desk.</em></h2>
+            </div>
+            <a href="contact.html" class="contact-link">WRITE TO ME ↗</a>
+        </div>
+        <div class="footer-bottom">
+            <span>THE KINJAL TIMES</span>
+            <span>INDEPENDENTLY CREATED · EST. 2026</span>
+            <span>© <span id="year"></span> ALL RIGHTS RESERVED</span>
+        </div>
+    </footer>
+</div>
+<script>
+    const dateNode = document.querySelector(".edition-bar span:last-child");
+    if (dateNode) dateNode.textContent = new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"long", year:"numeric"}).toUpperCase();
+    const yearNode = document.getElementById("year");
+    if (yearNode) yearNode.textContent = new Date().getFullYear();
+    const toggle = document.getElementById("menu-toggle");
+    const links = document.getElementById("nav-links");
+    if (toggle && links) {
+        toggle.addEventListener("click", () => {
+            const opened = links.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", String(opened));
+        });
+        links.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+            links.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+        }));
+    }
+</script>
+</body>
+</html>
